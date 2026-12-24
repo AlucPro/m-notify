@@ -1,0 +1,18 @@
+class MNotify < Formula
+  desc "Send notifications to Bark, Telegram and ntfy"
+  homepage "https://github.com/AlucPro/m-notify"
+  url "https://github.com/AlucPro/m-notify/releases/download/v{{VERSION}}/alucpro-m-notify-{{VERSION}}.tgz"
+  sha256 "{{SHA256}}"
+  license "MIT"
+
+  depends_on "node"
+
+  def install
+    system "npm", "install", *std_npm_args
+    bin.install_symlink libexec.glob("bin/*")
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/m-notify --version")
+  end
+end
