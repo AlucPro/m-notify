@@ -216,16 +216,6 @@ npm run test:package     # 临时目录安装实际 tgz，验证全局/本地/np
 
 测试只使用临时配置、假凭据与本地 HTTP 服务，不读取真实密钥、不访问真实通知服务；`npm run test:package` 验证实际压缩包与安装入口。
 
-## 从旧版迁移
-
-旧版 `m-notify` 是 `ming-automation` 内置命令；新版是独立包 `@alucpro/m-notify`，延续六个通知变量与命令名，但有以下变化：
-
-- **配置位置**：不再读取旧包根目录 `.env`；改用 `--config` / `M_NOTIFY_CONFIG` / `~/.config/m-notify/.env`。用 `m-notify init` 创建新文件，只迁移六个变量，不要复制整个旧 `.env`。
-- **Telegram**：默认改为纯文本；启用 HTML/MarkdownV2 时正文不再自动转义、标题按模式转义；`--url` 生成 `Open` 按钮。
-- **ntfy**：改为根 URL JSON 发布（中文标题不再走 HTTP 头）；`all` 也会完整转发 priority/tags/click/delay/markdown。
-- **更严格**：单发拒绝无关或未知参数与非法值（退出 `2`、零请求）；`all` 缺渠道记 `CONFIG` 失败并退出 `1`；输出为 `<channel> <success>/<total>` 与 stderr 失败摘要。
-- **切换**：用 `type -a m-notify` 确认旧入口；先验证 `doctor`、`--dry-run` 与专用测试目标，确认后再在旧包移除 `m-notify` 的 bin 注册并重新链接，保留其他命令。回退时恢复旧链接即可。
-
 ## 许可证
 
 [MIT](https://github.com/AlucPro/m-notify/blob/main/LICENSE)

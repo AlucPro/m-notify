@@ -216,16 +216,6 @@ npm run test:package     # installs the actual tgz in temp dirs and verifies glo
 
 Tests use temporary configs, fake credentials, and local HTTP servers only. They never read real secrets or contact real notification services. `npm run test:package` verifies the actual tarball and installation entry points.
 
-## Migrating from the legacy version
-
-The legacy `m-notify` was a command inside `ming-automation`. The new `@alucpro/m-notify` keeps the same command name and six notification variables, with these intentional changes:
-
-- **Config location**: no longer reads the old package-root `.env`; use `--config` / `M_NOTIFY_CONFIG` / `~/.config/m-notify/.env`. Create the new file with `m-notify init` and migrate only the six notification variables — do not copy the whole old `.env`.
-- **Telegram**: plain text is now the default; with HTML/MarkdownV2 the body is no longer auto-escaped while the title is escaped per mode; `--url` renders an `Open` button.
-- **ntfy**: JSON publish to the root URL (Chinese titles no longer travel in HTTP headers); `all` now forwards priority/tags/click/delay/markdown too.
-- **Stricter**: single-channel sends reject unrelated/unknown options and invalid values (exit `2`, zero requests); a missing channel in `all` records a `CONFIG` failure and exits `1`; output is `<channel> <success>/<total>` plus failure summaries on stderr.
-- **Cutover**: confirm the old entry with `type -a m-notify`; validate `doctor`, `--dry-run`, and a dedicated test target first; then remove the old `m-notify` bin registration and relink while keeping the other commands. Restore the old link to roll back.
-
 ## License
 
 [MIT](https://github.com/AlucPro/m-notify/blob/main/LICENSE)
